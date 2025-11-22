@@ -1,0 +1,355 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background:
+        linear-gradient(135deg, rgba(15, 32, 39, 0.9), rgba(32, 58, 67, 0.85)),
+        url('https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 20px;
+}
+
+.challenge-container {
+    max-width: 900px;
+    width: 95%;
+    margin: 2rem auto;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    font-family: 'Arial', sans-serif;
+    backdrop-filter: none;
+}
+
+.challenge-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.challenge-header {
+    padding: 3rem 3rem 2rem;
+}
+
+.challenge-form {
+    padding: 0 3rem 3rem;
+}
+
+h2 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #0c6097;
+    padding-bottom: 0.5rem;
+}
+
+p {
+    color: #032b53;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 16px 20px;
+    margin: 10px 0;
+    border: 2px solid #bdc3c7;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.4);
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:not([class]) {
+    background-color: #3498db;
+    color: white;
+}
+
+button:not([class]):hover {
+    background-color: #2980b9;
+}
+
+button:first-of-type {
+    background-color: #95a5a6;
+    margin-top: 1rem;
+}
+
+button:first-of-type:hover {
+    background-color: #7f8c8d;
+}
+
+.icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 1.2rem;
+    margin: 2rem 0;
+    padding: 0 1rem;
+}
+
+.icons img {
+    width: 100%;
+    max-width: 80px;
+    height: auto;
+    aspect-ratio: 1/1;
+    padding: 12px;
+    border: 3px solid #ecf0f1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+    display: block;
+}
+
+.icons img:hover {
+    transform: scale(1.1);
+    border-color: #3498db;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.icons img.selected {
+    border-color: #3498db;
+    background-color: #e8f4fc;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    transform: scale(1.1);
+}
+
+.error {
+    color: #e74c3c;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 1rem;
+    padding: 10px;
+    background-color: #fdeded;
+    border-radius: 5px;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .challenge-container {
+        padding: 2rem;
+        width: 90%;
+    }
+
+    .icons {
+        grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+        gap: 1rem;
+    }
+
+    .icons img {
+        max-width: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .challenge-container {
+        padding: 1.5rem;
+        margin: 1rem auto;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    input {
+        font-size: 0.95rem;
+        padding: 14px 16px;
+    }
+
+    .icons {
+        grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+        gap: 0.8rem;
+        padding: 0;
+    }
+
+    .icons img {
+        max-width: 60px;
+        padding: 8px;
+    }
+}
+
+/* Estilos para iconos con emojis */
+.icons-section {
+    margin: 2rem 0;
+}
+
+.icons-section label {
+    display: block;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.icons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border: 3px solid #e0e0e0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    position: relative;
+}
+
+.icon-item:hover {
+    transform: translateY(-5px);
+    border-color: #3498db;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    background: #e8f4fc;
+}
+
+.icon-item.selected {
+    border-color: #3498db;
+    background: #e8f4fc;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    transform: translateY(-5px);
+}
+
+.icon-svg {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 0.5rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.icon-svg svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Colores específicos para cada icono usando clases */
+.icon-svg.icon-sol {
+    color: #f39c12; /* Sol - Naranja/Amarillo */
+}
+
+.icon-svg.icon-luna {
+    color: #5d6d7e; /* Luna - Gris azulado */
+}
+
+.icon-svg.icon-estrella {
+    color: #f1c40f; /* Estrella - Amarillo dorado */
+}
+
+.icon-item:hover .icon-svg {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+
+.icon-item.selected .icon-svg {
+    filter: brightness(1.3);
+    transform: scale(1.1);
+}
+
+.icon-name {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.icon-item.selected .icon-name {
+    color: #3498db;
+    font-weight: 600;
+}
+
+.check-mark {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: #3498db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.check-mark svg {
+    width: 16px;
+    height: 16px;
+    color: white;
+}
+
+.info-text {
+    display: block;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .icons-grid {
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    }
+
+    .icon-svg {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .icons-grid {
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 0.8rem;
+    }
+
+    .icon-item {
+        padding: 1rem 0.5rem;
+    }
+
+    .icon-svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .icon-name {
+        font-size: 0.8rem;
+    }
+}

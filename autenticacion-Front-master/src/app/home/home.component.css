@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 20px;
+  /* Imagen de fondo clara, sin morado */
+  background: linear-gradient(180deg, rgba(6,30,63,0.55), rgba(6,30,63,0.55)),
+    url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1920&q=80') center/cover no-repeat fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Reutilizamos las clases globales para coherencia visual */
+.home-card {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.login-header h2 {
+  margin-top: 8px;
+}
+
+/* Aumentar tamaño de letra para mejor legibilidad */
+.login-header h2 {
+  font-size: 36px; /* título más grande */
+  line-height: 1.1;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* Botón más grande en la página principal */
+.home-actions .submit-btn {
+  padding: 16px 36px;
+  font-size: 18px;
+}
+
+.login-header .info-text {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+/* Footer sencillo y coherente */
+.footer {
+  padding: 1rem;
+  text-align: center;
+  background: rgba(255,255,255,0.85);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .home-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-card {
+    padding: 16px;
+  }
+}
